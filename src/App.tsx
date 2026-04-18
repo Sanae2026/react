@@ -7,6 +7,11 @@ type Usuario = {
   edad: number;
 };
 
+type Column<T> = {
+  key: keyof T;
+  label: string;
+};
+
 export default function App() {
   const [data, setData] = useState<Usuario[]>([
     { id: 1, nombre: "Ana", edad: 20 },
@@ -22,7 +27,8 @@ export default function App() {
     edad: 0
   });
 
-  const columns = [
+  // ✅ FIX IMPORTANTE PARA VERCEL
+  const columns: Column<Usuario>[] = [
     { key: "id", label: "ID" },
     { key: "nombre", label: "Nombre" },
     { key: "edad", label: "Edad" }
@@ -62,11 +68,10 @@ export default function App() {
 
   return (
     <div style={{ padding: "20px", fontFamily: "Arial" }}>
-      <h1>📊 DataTable genérica con TypeScript</h1>
+      <h1>DataTable genérica con TypeScript</h1>
 
       <DataTable data={data} columns={columns} onEdit={editarFila} />
 
-      {/* ➕ AÑADIR USUARIO */}
       <h2>➕ Añadir usuario</h2>
 
       <div style={{ display: "flex", gap: "10px", marginBottom: "20px" }}>
@@ -90,7 +95,6 @@ export default function App() {
         <button onClick={agregarUsuario}>Añadir</button>
       </div>
 
-      {/* ✏️ EDITAR */}
       <h2>✏️ Editor</h2>
 
       {editando ? (
@@ -100,7 +104,6 @@ export default function App() {
             onChange={(e) =>
               setEditando({ ...editando, nombre: e.target.value })
             }
-            placeholder="Nombre"
           />
 
           <input
@@ -112,33 +115,25 @@ export default function App() {
                 edad: Number(e.target.value)
               })
             }
-            placeholder="Edad"
           />
 
-          <button onClick={guardarCambios}>💾 Guardar</button>
+          <button onClick={guardarCambios}>Guardar</button>
         </div>
       ) : (
         <p>Selecciona una fila para editar</p>
       )}
 
-      {/* 🗑️ ELIMINAR */}
       <h2>🗑️ Lista de usuarios</h2>
 
       {data.map(u => (
         <div key={u.id} style={{ marginBottom: "5px" }}>
           {u.nombre} ({u.edad} años)
 
-          <button
-            onClick={() => editarFila(u)}
-            style={{ marginLeft: "10px" }}
-          >
+          <button onClick={() => editarFila(u)} style={{ marginLeft: "10px" }}>
             Editar
           </button>
 
-          <button
-            onClick={() => eliminar(u.id)}
-            style={{ marginLeft: "10px" }}
-          >
+          <button onClick={() => eliminar(u.id)} style={{ marginLeft: "10px" }}>
             Eliminar
           </button>
         </div>
